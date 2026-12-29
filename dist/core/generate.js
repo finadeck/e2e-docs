@@ -39,9 +39,11 @@ exports.generate = exports.generateStandalone = exports.generateDocs = exports.w
 const path = __importStar(require("path"));
 const file_utils_1 = require("../utils/file-utils");
 const html_utils_1 = require("../utils/html-utils");
+const markdown_utils_1 = require("../utils/markdown-utils");
+const cleanup_utils_1 = require("../utils/cleanup-utils");
 const screenshot_utils_1 = require("../utils/screenshot-utils");
 /**
- * Writes feature HTML files to the output directory
+ * Writes the features as HTML and Markdown files to the output directory
  */
 const writeFeatures = (cypressConfig, config, featureMap) => {
     // Collect all features across all directories
@@ -61,17 +63,17 @@ const writeFeatures = (cypressConfig, config, featureMap) => {
     });
     // Write individual feature pages
     console.log('Generating individual feature pages...');
-    allFeatures.forEach(feature => {
-        (0, html_utils_1.writeFeatureHtml)(cypressConfig, config, feature, allFeatures);
-    });
+    const featurePages = allFeatures.flatMap(feature => [
+        (0, html_utils_1.writeFeatureHtml)(cypressConfig, config, feature, allFeatures),
+        (0, markdown_utils_1.writeFeatureMarkdown)(cypressConfig, config, feature)
+    ]);
     // Write directory index pages
     console.log('Generating directory index pages...');
-    Object.entries(featuresByDir).forEach(([dirPath, features]) => {
-        (0, html_utils_1.writeDirectoryIndexHtml)(cypressConfig, config, dirPath, features, allFeatures);
-    });
+    const directoryPages = Object.entries(featuresByDir).map(([dirPath, features]) => (0, html_utils_1.writeDirectoryIndexHtml)(cypressConfig, config, dirPath, features, allFeatures));
     // Write main index.html
     console.log('Generating main index page...');
-    (0, html_utils_1.writeMainIndexHtml)(cypressConfig, config, allFeatures);
+    const mainPage = (0, html_utils_1.writeMainIndexHtml)(cypressConfig, config, allFeatures);
+    (0, cleanup_utils_1.removeOldPages)(path.join(cypressConfig.projectRoot, config.outDir), [...featurePages, ...directoryPages, mainPage]);
 };
 exports.writeFeatures = writeFeatures;
 /**

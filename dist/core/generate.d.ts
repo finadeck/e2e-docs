@@ -1,6 +1,6 @@
 import { Config, FeatureMap } from '../types';
 /**
- * Writes feature HTML files to the output directory
+ * Writes the features as HTML and Markdown files to the output directory
  */
 export declare const writeFeatures: (cypressConfig: Cypress.PluginConfigOptions, config: Config, featureMap: FeatureMap) => void;
 /**

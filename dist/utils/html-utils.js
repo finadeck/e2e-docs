@@ -57,6 +57,7 @@ exports.escapeHtml = escapeHtml;
 const slugify = (text) => {
     return text
         .toLowerCase()
+        .normalize('NFD') // ä -> a and a separate accent, which is then removed
         .replace(/[^\w ]+/g, '')
         .replace(/ +/g, '-');
 };
@@ -618,6 +619,7 @@ const writeFeatureHtml = (cypressConfig, config, feature, allFeatures) => {
     });
     // Write the HTML file
     (0, fs_1.writeFileSync)(outputFile, html);
+    return outputFile;
 };
 exports.writeFeatureHtml = writeFeatureHtml;
 /**
@@ -667,6 +669,7 @@ const writeDirectoryIndexHtml = (cypressConfig, config, dirPath, features, allFe
     });
     // Write the HTML file
     (0, fs_1.writeFileSync)(outputFile, html);
+    return outputFile;
 };
 exports.writeDirectoryIndexHtml = writeDirectoryIndexHtml;
 /**
@@ -715,6 +718,7 @@ const writeMainIndexHtml = (cypressConfig, config, allFeatures) => {
     });
     // Write the HTML file
     (0, fs_1.writeFileSync)(outputFile, html);
+    return outputFile;
 };
 exports.writeMainIndexHtml = writeMainIndexHtml;
 /**

@@ -1,6 +1,6 @@
 # E2E Documentation Generator
 
-A Cypress plugin that generates beautiful HTML documentation from your end-to-end tests.
+A Cypress plugin that generates HTML and Markdown documentation from your end-to-end tests.
 
 ## Features
 
@@ -149,6 +149,7 @@ cy.task('generateDocs');
 
 The generated documentation includes:
 - HTML files for each feature with descriptions and steps
+- The same texts as a Markdown file for each feature, without navigation or screenshots, e.g. as source material for an AI assistant
 - Screenshots embedded directly alongside the relevant steps
 - A navigation sidebar for easy browsing between features
 - Index page for quick access
@@ -166,13 +167,18 @@ docs/use-cases/
 │   ├── main.css        # Main stylesheet
 │   └── theme.css       # Theme variables
 ├── feature1/           # Feature directory
-│   ├── index.html      # Feature documentation
+│   ├── index.html      # List of the features in the directory
+│   ├── *.html          # Feature documentation
+│   ├── *.md            # The same as Markdown
 │   └── *.png           # Screenshots for the feature
 ├── feature2/
 │   ├── index.html
 │   └── *.png
 └── ...
 ```
+
+The pages of removed or renamed features are deleted on the next run. The pages a run has written are listed in
+`.e2e-docs-pages.json`, and only those are ever deleted. Pages from a version without the list have to be deleted by hand once.
 
 ## Customizing the Theme
 

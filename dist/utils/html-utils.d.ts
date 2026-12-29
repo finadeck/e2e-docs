@@ -112,15 +112,15 @@ export declare const collectAllFeatures: (cypressConfig: Cypress.PluginConfigOpt
 /**
  * Write an individual feature page
  */
-export declare const writeFeatureHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, feature: FeatureData, allFeatures: FeatureData[]) => void;
+export declare const writeFeatureHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, feature: FeatureData, allFeatures: FeatureData[]) => string;
 /**
  * Write a directory index page that lists the features in that directory
  */
-export declare const writeDirectoryIndexHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, dirPath: string, features: FeatureData[], allFeatures: FeatureData[]) => void;
+export declare const writeDirectoryIndexHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, dirPath: string, features: FeatureData[], allFeatures: FeatureData[]) => string;
 /**
  * Writes the main index HTML file
  */
-export declare const writeMainIndexHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, allFeatures: FeatureData[]) => void;
+export declare const writeMainIndexHtml: (cypressConfig: Cypress.PluginConfigOptions, config: Config, allFeatures: FeatureData[]) => string;
 /**
  * Copies CSS files to the output directory
  */

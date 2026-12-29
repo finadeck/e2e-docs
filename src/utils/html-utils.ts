@@ -24,6 +24,7 @@ export const escapeHtml = (text: string): string => {
 export const slugify = (text: string): string => {
   return text
     .toLowerCase()
+    .normalize('NFD') // ä -> a and a separate accent, which is then removed
     .replace(/[^\w ]+/g, '')
     .replace(/ +/g, '-');
 };
@@ -681,7 +682,7 @@ export const writeFeatureHtml = (
   config: Config,
   feature: FeatureData,
   allFeatures: FeatureData[]
-): void => {
+): string => {
   // Define the output file path
   const outputDir = path.join(cypressConfig.projectRoot, config.outDir, feature.dirPath);
   const outputFile = path.join(outputDir, `${feature.slug}.html`);
@@ -724,6 +725,7 @@ export const writeFeatureHtml = (
 
   // Write the HTML file
   writeFileSync(outputFile, html);
+  return outputFile;
 };
 
 /**
@@ -735,7 +737,7 @@ export const writeDirectoryIndexHtml = (
   dirPath: string,
   features: FeatureData[],
   allFeatures: FeatureData[]
-): void => {
+): string => {
   // Define the output file path
   const outputDir = path.join(cypressConfig.projectRoot, config.outDir, dirPath);
   const outputFile = path.join(outputDir, `index.html`);
@@ -790,6 +792,7 @@ export const writeDirectoryIndexHtml = (
 
   // Write the HTML file
   writeFileSync(outputFile, html);
+  return outputFile;
 };
 
 /**
@@ -799,7 +802,7 @@ export const writeMainIndexHtml = (
   cypressConfig: Cypress.PluginConfigOptions,
   config: Config,
   allFeatures: FeatureData[]
-): void => {
+): string => {
   const outputDir = path.join(cypressConfig.projectRoot, config.outDir);
   const outputFile = path.join(outputDir, 'index.html');
   
@@ -852,6 +855,7 @@ export const writeMainIndexHtml = (
 
   // Write the HTML file
   writeFileSync(outputFile, html);
+  return outputFile;
 };
 
 /**

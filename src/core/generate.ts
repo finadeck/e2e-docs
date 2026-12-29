@@ -12,10 +12,12 @@ import {
   copyCssFiles,
   FeatureData
 } from '../utils/html-utils';
+import { writeFeatureMarkdown } from '../utils/markdown-utils';
+import { removeOldPages } from '../utils/cleanup-utils';
 import { copyScreenshotsToFeatures } from '../utils/screenshot-utils';
 
 /**
- * Writes feature HTML files to the output directory
+ * Writes the features as HTML and Markdown files to the output directory
  */
 export const writeFeatures = (
   cypressConfig: Cypress.PluginConfigOptions,
@@ -43,19 +45,22 @@ export const writeFeatures = (
   
   // Write individual feature pages
   console.log('Generating individual feature pages...');
-  allFeatures.forEach(feature => {
-    writeFeatureHtml(cypressConfig, config, feature, allFeatures);
-  });
+  const featurePages = allFeatures.flatMap(feature => [
+    writeFeatureHtml(cypressConfig, config, feature, allFeatures),
+    writeFeatureMarkdown(cypressConfig, config, feature)
+  ]);
   
   // Write directory index pages
   console.log('Generating directory index pages...');
-  Object.entries(featuresByDir).forEach(([dirPath, features]) => {
-    writeDirectoryIndexHtml(cypressConfig, config, dirPath, features, allFeatures);
-  });
+  const directoryPages = Object.entries(featuresByDir).map(([dirPath, features]) =>
+    writeDirectoryIndexHtml(cypressConfig, config, dirPath, features, allFeatures)
+  );
   
   // Write main index.html
   console.log('Generating main index page...');
-  writeMainIndexHtml(cypressConfig, config, allFeatures);
+  const mainPage = writeMainIndexHtml(cypressConfig, config, allFeatures);
+
+  removeOldPages(path.join(cypressConfig.projectRoot, config.outDir), [...featurePages, ...directoryPages, mainPage]);
 };
 
 /**
