@@ -1,6 +1,6 @@
 {
   "name": "e2e-docs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Generate HTML documentation from Cypress end-to-end tests",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
